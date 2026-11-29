@@ -1,6 +1,7 @@
 module "vpc" {
-  source  = "terraform-aws-modules/vpc/aws"
-  version = "~> 6.0"
+  source = "terraform-aws-modules/vpc/aws"
+  # Exact version tested in lab 10 (modules are not recorded in .terraform.lock.hcl)
+  version = "6.9.0"
 
   name = var.cluster_name
   cidr = "10.10.0.0/16"
@@ -17,14 +18,32 @@ module "vpc" {
 }
 
 module "eks" {
-  source  = "terraform-aws-modules/eks/aws"
-  version = "~> 21.0"
+  source = "terraform-aws-modules/eks/aws"
+  # Exact version tested in lab 10. Upgrade = change this + terraform init -upgrade + plan, in a PR
+  version = "21.30.2"
 
   name               = var.cluster_name
   kubernetes_version = "1.36"
 
-  endpoint_public_access                   = true
+  endpoint_public_access = true
+
+  # The cluster is created by the CI role, so that role gets admin automatically.
   enable_cluster_creator_admin_permissions = true
+
+  # My IAM user also gets admin, so kubectl works from the server.
+  access_entries = {
+    admin = {
+      principal_arn = var.admin_principal_arn
+      policy_associations = {
+        admin = {
+          policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+          access_scope = {
+            type = "cluster"
+          }
+        }
+      }
+    }
+  }
 
   vpc_id     = module.vpc.vpc_id
   subnet_ids = module.vpc.public_subnets
