@@ -6,6 +6,8 @@ on:
     paths-ignore:
       - "k8s/**"
       - "**.md"
+      - "infra/**"
+      - ".github/workflows/infra.yml"
   pull_request:
     branches: [main]
 
