@@ -36,6 +36,7 @@ env:
   TF_IN_AUTOMATION: "true"
   TF_VAR_owner: ${{ secrets.TF_OWNER }}
   TF_VAR_admin_principal_arn: ${{ secrets.TF_ADMIN_PRINCIPAL_ARN }}
+  TF_VAR_apply_role_arn: ${{ secrets.AWS_APPLY_ROLE_ARN }}
 
 defaults:
   run:

@@ -14,7 +14,12 @@ variable "state_bucket_name" {
 }
 
 variable "github_repo" {
-  description = "owner/name of the repository that may assume the roles"
+  # The "sub" claim GitHub actually sent on 2026-11-30 carried the owner and
+  # repository IDs: repo:Lumiela@124135528/openlocker@1472791649:pull_request
+  # (seen in CloudTrail, AssumeRoleWithWebIdentity -> userIdentity.userName).
+  # The plain "Lumiela/openlocker" form was rejected. Check CloudTrail again
+  # if GitHub changes the format.
+  description = "owner@id/name@id of the repository that may assume the roles, as it appears in the OIDC sub claim"
   type        = string
-  default     = "Lumiela/openlocker"
+  default     = "Lumiela@124135528/openlocker@1472791649"
 }
