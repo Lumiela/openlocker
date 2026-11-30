@@ -54,6 +54,8 @@ module "eks" {
     eks-pod-identity-agent = { before_compute = true }
     vpc-cni                = { before_compute = true }
     aws-ebs-csi-driver     = {}
+    metrics-server         = {}
+  }
   }
 
   eks_managed_node_groups = {
