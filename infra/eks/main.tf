@@ -56,7 +56,6 @@ module "eks" {
     aws-ebs-csi-driver     = {}
     metrics-server         = {}
   }
-  }
 
   eks_managed_node_groups = {
     default = {
