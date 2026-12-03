@@ -17,6 +17,11 @@ module "karpenter" {
   node_iam_role_additional_policies = {
     AmazonSSMManagedInstanceCore = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
   }
+
+  # The controller policy is larger than a standalone IAM policy allows
+  # (apply failed with "LimitExceeded: Cannot exceed quota for PolicySize: 6144", 2026-12-03).
+  # Put it on the role as an inline policy instead (limit 10,240 characters).
+  enable_inline_policy = true
 }
 
 # AWS Load Balancer Controller: IAM role with the controller policy,
