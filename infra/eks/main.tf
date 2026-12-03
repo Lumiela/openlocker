@@ -1,4 +1,5 @@
 module "vpc" {
+# lab 12: no-op change to check that the PR plan shows no changes
   source = "terraform-aws-modules/vpc/aws"
   # Exact version tested in lab 10 and 11 (modules are not recorded in .terraform.lock.hcl)
   version = "6.9.0"
