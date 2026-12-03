@@ -85,7 +85,7 @@ resource "aws_secretsmanager_secret" "db_conn" {
 }
 
 resource "aws_secretsmanager_secret_version" "db_conn" {
-  secret_id     = aws_secretsmanager_secret.db_conn.id
+  secret_id = aws_secretsmanager_secret.db_conn.id
   secret_string = jsonencode({
     host   = aws_db_instance.this.address
     port   = tostring(aws_db_instance.this.port)
