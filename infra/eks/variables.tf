@@ -13,12 +13,17 @@ variable "admin_principal_arn" {
   type        = string
 }
 
+variable "apply_role_arn" {
+  description = "GitHub Actions apply role ARN (cluster admin and KMS key admin). CI: GitHub secret AWS_APPLY_ROLE_ARN"
+  type        = string
+}
+
 variable "project" {
   type    = string
-  default = "openlocker-lab11"
+  default = "openlocker-lab12"
 }
 
 variable "cluster_name" {
   type    = string
-  default = "openlocker-lab11"
+  default = "openlocker-lab12"
 }
