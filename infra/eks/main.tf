@@ -26,7 +26,7 @@ module "eks" {
   version = "21.30.2"
 
   name               = var.cluster_name
-  kubernetes_version = "1.36"
+  kubernetes_version = "1.37"
 
   endpoint_public_access = true
 
