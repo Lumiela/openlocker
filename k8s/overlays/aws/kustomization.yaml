@@ -2,11 +2,11 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ../../base
-  - storageclass-gp3.yaml
 images:
   - name: ghcr.io/lumiela/openlocker
-    newTag: sha-b8a28c7
+    newTag: sha-9a02317
 patches:
+  # No Ingress on AWS: OpenLocker has no login, so it is never opened to the internet
   - patch: |-
       $patch: delete
       apiVersion: networking.k8s.io/v1
@@ -14,10 +14,20 @@ patches:
       metadata:
         name: openlocker
         namespace: openlocker
-  - target:
+  # Lab 13: the database is Amazon RDS, not a Pod. Drop the in-cluster postgres.
+  # The app still reads DATABASE_URL from the Secret "openlocker-db";
+  # on AWS that Secret is written by External Secrets (from Secrets Manager).
+  - patch: |-
+      $patch: delete
+      apiVersion: apps/v1
       kind: StatefulSet
-      name: postgres
-    patch: |-
-      - op: replace
-        path: /spec/volumeClaimTemplates/0/spec/storageClassName
-        value: gp3
+      metadata:
+        name: postgres
+        namespace: openlocker
+  - patch: |-
+      $patch: delete
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: postgres
+        namespace: openlocker

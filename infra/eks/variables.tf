@@ -20,10 +20,23 @@ variable "apply_role_arn" {
 
 variable "project" {
   type    = string
-  default = "openlocker-lab12"
+  default = "openlocker-lab13"
 }
 
 variable "cluster_name" {
   type    = string
-  default = "openlocker-lab12"
+  default = "openlocker-lab13"
+}
+
+# Lab 13: managed PostgreSQL (RDS)
+variable "db_instance_class" {
+  description = "Smallest Graviton class. Check it is orderable in the region before the PR (manual chapter 3)"
+  type        = string
+  default     = "db.t4g.micro"
+}
+
+variable "db_engine_version" {
+  description = "Major version only: RDS picks its default minor version for 17 (same major as postgres:17 in the homelab)"
+  type        = string
+  default     = "17"
 }
