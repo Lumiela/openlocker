@@ -91,6 +91,22 @@ resource "aws_iam_role_policy_attachment" "plan_readonly" {
   policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
 }
 
+# Lab 14: ReadOnlyAccess cannot read secret values, so the PR plan failed
+# while refreshing the Terraform-managed secret openlocker-lab13/db-conn.
+# Allow reading only this project's secrets (host, port, db name; no password).
+resource "aws_iam_role_policy" "plan_read_project_secrets" {
+  name = "read-openlocker-secrets"
+  role = aws_iam_role.plan.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = "secretsmanager:GetSecretValue"
+      Resource = "arn:aws:secretsmanager:${var.region}:*:secret:openlocker-lab*"
+    }]
+  })
+}
+
 resource "aws_iam_role" "apply" {
   name                 = "openlocker-lab11-gha-apply"
   assume_role_policy   = data.aws_iam_policy_document.apply_trust.json
