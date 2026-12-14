@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: git@github.com:Lumiela/openlocker.git
+    repoURL: https://github.com/Lumiela/openlocker.git
     targetRevision: main
     path: k8s/overlays/homelab
   destination:
