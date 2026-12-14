@@ -4,4 +4,4 @@ resources:
   - ../../base
 images:
   - name: ghcr.io/lumiela/openlocker
-    newTag: sha-9a02317
+    newTag: sha-ae16b4e
